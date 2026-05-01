@@ -2,9 +2,12 @@
 import argparse
 import csv
 import json
+import sys
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
+
+csv.field_size_limit(sys.maxsize)
 
 
 def parse_args() -> argparse.Namespace:
@@ -28,7 +31,6 @@ def parse_args() -> argparse.Namespace:
 
 
 def read_tsv(path: Path) -> list[dict[str, str]]:
-    csv.field_size_limit(2**20)
     with path.open(newline="") as f:
         return list(csv.DictReader(f, delimiter="\t"))
 
