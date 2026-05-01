@@ -28,6 +28,7 @@ def parse_args() -> argparse.Namespace:
 
 
 def read_tsv(path: Path) -> list[dict[str, str]]:
+    csv.field_size_limit(2**20)
     with path.open(newline="") as f:
         return list(csv.DictReader(f, delimiter="\t"))
 

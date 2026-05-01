@@ -1241,8 +1241,8 @@ def generate_step3_tables(benchmark):
             except Exception:
                 pass
 
-        verifier_text = verifier_stdout.read_text() if verifier_stdout.exists() else ""
-        exc_text = exception_txt.read_text() if exception_txt.exists() else ""
+        verifier_text = verifier_stdout.read_text(errors="replace") if verifier_stdout.exists() else ""
+        exc_text = exception_txt.read_text(errors="replace") if exception_txt.exists() else ""
         low_exc = exc_text.lower()
         low_verifier = verifier_text.lower()
 
@@ -1622,7 +1622,11 @@ def write_outputs(report_data):
     md_path.write_text(build_markdown(report_data))
     if not focus:
         raise RuntimeError("Focused benchmark is required for Step 3 HTML output.")
-    render_step3_html(focus, html_path)
+    try:
+        render_step3_html(focus, html_path)
+    except (FileNotFoundError, IndexError) as e:
+        print(f"Warning: Step 3 HTML skipped ({e}). Pre-existing HTML may be used.")
+        html_path = None
     return json_path, md_path, html_path
 
 
